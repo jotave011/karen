@@ -1,0 +1,27 @@
+# Arquivos sensíveis
+.env
+.env.local
+.env.production
+
+# Dados de usuários
+data/
+data/*.json
+
+# Dependências
+vendor/
+
+# Logs
+*.log
+error_log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

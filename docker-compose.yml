@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  php-login:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    container_name: php_login
+    ports:
+      - "8080:80"
+    volumes:
+      - ./login-php:/var/www/html
+    depends_on:
+      - mysql-db
+
+  python-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    container_name: python_app
+    ports:
+      - "7860:7860"
+    environment:
+      - GROK_API_KEY=${GROK_API_KEY}
+    volumes:
+      - ./TCC-sem-login-main/project/data:/app/data
+
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: karen
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  mysql_data:

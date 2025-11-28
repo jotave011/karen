@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script>
+        function validarCadastro() {
+            const usuario = document.forms["formCadastro"]["usuario"].value;
+            const senha = document.forms["formCadastro"]["senha"].value;
+            if (usuario.length < 4) {
+                alert("O nome de usuário deve ter ao menos 4 caracteres.");
+                return false;
+            }
+            if (senha.length < 6) {
+                alert("A senha deve ter no mínimo 6 caracteres.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Cadastro</h2>
+        <form name="formCadastro" action="cadastro.php" method="POST" onsubmit="return validarCadastro()">
+            <input type="text" name="usuario" placeholder="Usuário" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p>Já tem uma conta? <a href="index.html">Login</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="estilo.css">
+        <script>
+        function validarLogin() {
+            const usuario = document.forms["formLogin"]["usuario"].value;
+            const senha = document.forms["formLogin"]["senha"].value;
+            if (usuario === "" || senha === "") {
+                alert("Preencha todos os campos!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form name="formLogin" action="login.php" method="POST" onsubmit="return validarLogin()">
+            <input type="text" name="usuario" placeholder="Usuário" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </div>
+</body>
+</html>
